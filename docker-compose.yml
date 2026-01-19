@@ -1,0 +1,15 @@
+version: '3'
+services:
+  Cassandra:
+    image: cassandra:latest
+    
+    environment:
+      - CASSANDRA_CLUSTER_NAME=MyCassandraCluster
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+    ports:
+      -7000:7000
+      -9042:9042
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+    restart: :always
+      
